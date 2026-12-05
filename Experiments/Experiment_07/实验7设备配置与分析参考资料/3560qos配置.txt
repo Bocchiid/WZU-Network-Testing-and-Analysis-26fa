@@ -1,0 +1,146 @@
+
+
+Switch#sh run
+Building configuration...
+
+Current configuration : 2149 bytes
+!
+version 12.2
+no service pad
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+!
+hostname Switch
+!
+boot-start-marker
+boot-end-marker
+!
+!
+no aaa new-model
+system mtu routing 1500
+ip subnet-zero
+ip routing
+!
+!
+!
+mls qos srr-queue output dscp-map queue 2 threshold 1  56
+mls qos srr-queue output dscp-map queue 3 threshold 1  32
+mls qos srr-queue output dscp-map queue 4 threshold 1  0
+mls qos
+!
+!
+!
+!
+!
+!
+!
+spanning-tree mode pvst
+spanning-tree extend system-id
+!
+vlan internal allocation policy ascending
+!
+!
+class-map match-all cs4
+ match access-group 101
+class-map match-all cs7
+ match access-group 100
+class-map match-all default
+ match access-group 102
+!
+!         
+policy-map qos
+ class cs4
+  set dscp cs4
+ class default
+  set dscp default
+ class cs7
+  set dscp cs7
+!
+!
+!
+!
+interface FastEthernet0/1
+!
+interface FastEthernet0/2
+!
+interface FastEthernet0/3
+!
+interface FastEthernet0/4
+!
+interface FastEthernet0/5
+!
+interface FastEthernet0/6
+!         
+interface FastEthernet0/7
+!
+interface FastEthernet0/8
+!
+interface FastEthernet0/9
+!
+interface FastEthernet0/10
+!
+interface FastEthernet0/11
+!
+interface FastEthernet0/12
+!
+interface FastEthernet0/13
+!
+interface FastEthernet0/14
+!
+interface FastEthernet0/15
+!
+interface FastEthernet0/16
+!
+interface FastEthernet0/17
+!
+interface FastEthernet0/18
+!
+interface FastEthernet0/19
+!
+interface FastEthernet0/20
+!
+interface FastEthernet0/21
+ no switchport
+ ip address 192.168.61.1 255.255.255.0
+ mls qos trust dscp
+!
+interface FastEthernet0/22
+ no switchport
+ ip address 192.168.62.1 255.255.255.0
+ mls qos trust dscp
+!
+interface FastEthernet0/23
+!
+interface FastEthernet0/24
+ no switchport
+ ip address 192.168.64.1 255.255.255.0
+ srr-queue bandwidth share 50 35 10 5
+ srr-queue bandwidth shape  50  0  0  0 
+ mls qos trust dscp
+!
+interface GigabitEthernet0/1
+!
+interface GigabitEthernet0/2
+!
+interface Vlan1
+ no ip address
+!
+ip classless
+ip http server
+ip http secure-server
+!
+!
+access-list 100 permit ip any any dscp cs7
+access-list 101 permit ip any any dscp cs4
+access-list 102 permit ip any any dscp default
+!
+control-plane
+!
+!
+line con 0
+line vty 5 15
+!         
+end
+
+Switch#
