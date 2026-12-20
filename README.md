@@ -2,6 +2,6 @@
 
 ## WZU Network Testing and Analysis 26fa
 ### 包含
-1. 7次实验
+1. 8次实验
 
 ## 仅供参考 学习交流 严禁抄袭
